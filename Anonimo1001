@@ -1,0 +1,26 @@
+-- Lista de jugadores baneados
+local bannedPlayers = {
+    ["nombreJugador1"] = true,
+    ["nombreJugador2"] = true,
+}
+
+-- Función para verificar si un jugador está baneado
+local function isPlayerBanned(player)
+    return bannedPlayers[player.Name] ~= nil
+end
+
+-- Conectar evento cuando un jugador entra al juego
+game.Players.PlayerAdded:Connect(function(player)
+    if isPlayerBanned(player) then
+        player:Kick("Estás baneado de este juego.")
+    end
+end)
+
+-- Comando para banear a un jugador (solo para administradores)
+local function banPlayer(playerName)
+    bannedPlayers[playerName] = true
+    print(playerName .. " ha sido baneado.")
+end
+
+-- Ejemplo de uso (llama a esta función con el nombre del jugador que deseas banear)
+banPlayer("nombreJugador3")
